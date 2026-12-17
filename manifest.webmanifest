@@ -1,0 +1,13 @@
+{
+  "name": "Maggi AI — Project HUAI",
+  "short_name": "Maggi AI",
+  "description": "Pookie Maggi chat prototype from Project HUAI",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#160f20",
+  "theme_color": "#24152f",
+  "icons": [
+    {"src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable"}
+  ]
+}

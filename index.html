@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#24152f">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Maggi AI — Project HUAI</title>
+<style>
+:root{--bg:#160f20;--panel:#24172f;--panel2:#30203d;--pink:#ff9bd2;--lav:#c7a8ff;--text:#fff5fb;--muted:#c9b7ce;--line:#50385d}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 15% 0%,#48264e 0,transparent 34%),var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh;display:flex;justify-content:center}
+.app{width:100%;max-width:760px;min-height:100vh;display:flex;flex-direction:column;padding:16px}
+header{display:flex;align-items:center;gap:12px;padding:12px 4px 16px;border-bottom:1px solid var(--line)}
+.avatar{width:48px;height:48px;border-radius:17px;background:linear-gradient(135deg,var(--pink),var(--lav));display:grid;place-items:center;font-size:26px;box-shadow:0 5px 24px #ff9bd233}
+h1{font-size:20px;margin:0} .sub{font-size:12px;color:var(--muted);margin-top:3px}
+.pill{margin-left:auto;border:1px solid #76547d;border-radius:99px;padding:6px 10px;font-size:11px;color:var(--pink)}
+.welcome{margin:18px 0 12px;padding:18px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(135deg,#34213f,#24172f)}
+.welcome h2{margin:0 0 6px;font-size:18px}.welcome p{margin:0;color:var(--muted);font-size:13px;line-height:1.5}
+#chat{flex:1;display:flex;flex-direction:column;gap:12px;padding:8px 0 16px}
+.msg{max-width:88%;padding:12px 14px;border-radius:18px;line-height:1.45;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}
+.bot{align-self:flex-start;background:var(--panel2);border:1px solid var(--line);border-bottom-left-radius:6px}
+.user{align-self:flex-end;background:linear-gradient(135deg,#a95e9d,#7954ad);border-bottom-right-radius:6px}
+.sender{font-size:10px;color:var(--pink);margin-bottom:4px;font-weight:700;letter-spacing:.04em}
+.composer{position:sticky;bottom:0;padding:12px 0 max(12px,env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 18%)}
+.entry{display:flex;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:7px}
+textarea{flex:1;resize:none;border:0;outline:0;background:transparent;color:var(--text);font:inherit;font-size:14px;padding:9px;max-height:110px}
+textarea::placeholder{color:#b9a6c0}button{border:0;border-radius:14px;background:linear-gradient(135deg,var(--pink),var(--lav));color:#2b1730;font-weight:800;padding:0 16px;cursor:pointer}
+.tools{display:flex;justify-content:space-between;gap:10px;margin-top:9px;color:var(--muted);font-size:11px}
+.tools button{background:transparent;color:var(--muted);padding:5px 7px;border:1px solid var(--line);font-weight:500}
+.note{font-size:11px;color:var(--muted);text-align:center;padding:6px 0 0}
+@media(min-width:600px){.app{padding:22px}.msg{font-size:15px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+  <div class="avatar">🎀</div>
+  <div><h1>Maggi AI</h1><div class="sub">Project HUAI · Pookie mode</div></div>
+  <div class="pill">DEMO</div>
+</header>
+<section class="welcome">
+  <h2>Hiii! Welcome to Maggi's corner ✨</h2>
+  <p>This is the first HUAI prototype. Your chats are saved in this browser on this device. The AI brain is not connected yet.</p>
+</section>
+<main id="chat" aria-live="polite"></main>
+<div class="composer">
+  <div class="entry">
+    <textarea id="input" rows="1" placeholder="Message Maggi..." aria-label="Message Maggi"></textarea>
+    <button id="send">Send</button>
+  </div>
+  <div class="tools">
+    <span>🧠 Local chat memory on this device</span>
+    <button id="clear" type="button">Clear chat</button>
+  </div>
+  <div class="note">Prototype only · No account or payment needed to try this page</div>
+</div>
+</div>
+<script>
+const chatEl=document.getElementById('chat');
+const input=document.getElementById('input');
+const KEY='huai_maggi_demo_chat_v1';
+let messages=[];
+try{messages=JSON.parse(localStorage.getItem(KEY)||'[]');if(!Array.isArray(messages))messages=[]}catch{messages=[]}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(messages))}catch{}}
+function draw(){
+ chatEl.innerHTML='';
+ if(!messages.length) addVisual('bot','Maggi','Heyyy! 😸🎀 I’m Maggi — your first HUAI demo. Send me a message and let’s test our little chat space!');
+ messages.forEach(m=>addVisual(m.role,m.role==='user'?'You':'Maggi',m.text));
+}
+function addVisual(role,name,text){
+ const el=document.createElement('div');el.className='msg '+role;
+ const who=document.createElement('div');who.className='sender';who.textContent=name;
+ const body=document.createElement('div');body.textContent=text;
+ el.append(who,body);chatEl.appendChild(el);
+}
+function replyFor(text){
+ const t=text.toLowerCase();
+ if(t.includes('hello')||t.includes('hii')||t.includes('hey')) return 'Helloooo! 😸🎀 Maggi is here. HUAI demo is working!';
+ if(t.includes('who are you')) return 'I’m Maggi, the friendly demo assistant for Project HUAI. My real AI model is not connected yet.';
+ if(t.includes('remember')) return 'This prototype saves the messages in this browser on this device. A future version can add searchable long-term memory.';
+ if(t.includes('telugu')||t.includes('తెలుగు')) return 'Telugu mode noted for our next build! I can show demo replies now, but a real language model still needs connecting.';
+ if(t.includes('mini')) return 'Mini AI reporting for duty! 🤖 Chaos levels: high.';
+ return 'Message received! 💗 This first version is a working chat-interface demo with local chat history. Next we’ll connect a real AI model so I can answer freely.';
+}
+function send(){
+ const text=input.value.trim();if(!text)return;
+ messages.push({role:'user',text});
+ messages.push({role:'bot',text:replyFor(text)});
+ save();input.value='';input.style.height='auto';draw();chatEl.scrollTop=chatEl.scrollHeight;
+}
+document.getElementById('send').addEventListener('click',send);
+input.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send()}});
+input.addEventListener('input',()=>{input.style.height='auto';input.style.height=Math.min(input.scrollHeight,110)+'px'});
+document.getElementById('clear').addEventListener('click',()=>{if(confirm('Clear the saved demo conversation on this device?')){messages=[];save();draw()}});
+draw();
+</script>
+<script>if ("serviceWorker" in navigator) { window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(()=>{})); }</script>
+</body>
+</html>
